@@ -10,27 +10,25 @@ readme = "README.md"
 requires-python = ">=3.9"
 license = "Apache-2.0"
 authors = [
-    { name = "Adam Twardoch", email = "adam@twardoch.com" },
-    { name = "Nikolaus Waxweiler", email = "nikolaus.waxweiler@daltonmaag.com" },
+  { name = "Adam Twardoch", email = "adam@twardoch.com" },
+  { name = "Nikolaus Waxweiler", email = "nikolaus.waxweiler@daltonmaag.com" },
 ]
 classifiers = [
-    "Development Status :: 5 - Production/Stable",
-    "Intended Audience :: Developers",
-    "Intended Audience :: End Users/Desktop",
-    "License :: OSI Approved :: Apache Software License",
-    "Operating System :: OS Independent",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
-    "Topic :: Text Processing :: Fonts",
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Text Processing :: Fonts",
 ]
 
-dependencies = [
-    "fonttools>=4.0",
-]
+dependencies = ["fonttools>=4.0"]
 
 [project.scripts]
 pyftfeatfreeze = "opentype_feature_freezer.cli:main"
@@ -54,14 +52,14 @@ packages = ["src/opentype_feature_freezer"]
 # Ship only the package, tests, and docs — never the prebuilt GUI installers,
 # codebase snapshots, or app-packaging scaffolding.
 include = [
-    "src/opentype_feature_freezer",
-    "tests",
-    "README.md",
-    "CHANGELOG.md",
-    "LICENSE",
-    "AUTHORS",
-    "CONTRIBUTORS",
-    "pyproject.toml",
+  "src/opentype_feature_freezer",
+  "tests",
+  "README.md",
+  "CHANGELOG.md",
+  "LICENSE",
+  "AUTHORS",
+  "CONTRIBUTORS",
+  "pyproject.toml",
 ]
 
 [tool.hatch.envs.default]
@@ -69,7 +67,7 @@ dependencies = [
   "pytest",
   "pytest-cov",
   "ruff",
-  "mypy", # Added mypy
+  "mypy",        # Added mypy
   "pytest-mypy", # Added pytest-mypy for running mypy via pytest if desired
 ]
 
@@ -78,14 +76,27 @@ test = "pytest {args:tests}"
 cov = "pytest --cov-report=term-missing --cov-config=pyproject.toml --cov=src/opentype_feature_freezer --cov=tests {args}"
 lint = "ruff check src tests"
 format = "ruff format src tests"
-typecheck = "mypy src tests" # Added mypy script
+typecheck = "mypy src tests"                                                                                               # Added mypy script
 # Add other scripts as needed
 
 [tool.ruff]
 line-length = 88
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "UP", "B", "A", "C4", "ARG", "SIM", "PTH", "TCH"] # Common useful rules
+select = [
+  "E",
+  "F",
+  "W",
+  "I",
+  "UP",
+  "B",
+  "A",
+  "C4",
+  "ARG",
+  "SIM",
+  "PTH",
+  "TCH",
+] # Common useful rules
 ignore = []
 # Add isort configuration if needed, e.g.
 # known-first-party = ["opentype_feature_freezer"]
@@ -101,15 +112,15 @@ source = ["opentype_feature_freezer"]
 
 [tool.coverage.report]
 exclude_lines = [
-    "pragma: no cover",
-    "def __repr__",
-    "if self.debug:",
-    "if settings.DEBUG",
-    "raise AssertionError",
-    "raise NotImplementedError",
-    "if 0:",
-    "if __name__ == .__main__.:",
-    "if TYPE_CHECKING:",
-    "class .*\\bProtocol\\):",  # Fixed escape sequence
-    "@(abc\\.)?abstractmethod", # Fixed escape sequence
+  "pragma: no cover",
+  "def __repr__",
+  "if self.debug:",
+  "if settings.DEBUG",
+  "raise AssertionError",
+  "raise NotImplementedError",
+  "if 0:",
+  "if __name__ == .__main__.:",
+  "if TYPE_CHECKING:",
+  "class .*\\bProtocol\\):",    # Fixed escape sequence
+  "@(abc\\.)?abstractmethod",   # Fixed escape sequence
 ]

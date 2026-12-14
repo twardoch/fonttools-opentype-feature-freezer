@@ -8,19 +8,21 @@ fixed the Python 3.9 import failure in `cli.py`, migrated versioning to
 workflows, and cleaned `ruff`/`mypy`. All 10 tests pass.
 
 Real remaining items (not yet done):
+
 - [ ] `download/OTFeatureFreezer.dmg` (~38 MB) is committed to git history and
-      served by the Jekyll download page. Consider moving binaries to GitHub
-      Releases and pointing the site there, to slim the repo.
+  served by the Jekyll download page. Consider moving binaries to GitHub
+  Releases and pointing the site there, to slim the repo.
 - [ ] Add regression tests for renaming CFF/OTF fonts and for `--zapnames`
-      (`post` v3), which currently have thinner coverage than the cmap path.
+  (`post` v3), which currently have thinner coverage than the cmap path.
 - [ ] Consider replacing the `self.success` boolean-flag control flow with
-      typed exceptions so `warn_unreachable` can be re-enabled.
+  typed exceptions so `warn_unreachable` can be re-enabled.
 - [ ] The stale `PLAN.md`, `REFACTOR_SPLITTING.md`, and `REFACTOR_FILELIST.txt`
-      are leftovers from the earlier modernization and could be archived.
+  are leftovers from the earlier modernization and could be archived.
 
 ## Immediate Priority Tasks
 
 ### Documentation
+
 - [ ] Add comprehensive docstrings to all classes and methods in `__init__.py`
 - [ ] Add docstrings to all functions in `cli.py`
 - [ ] Create inline code comments for complex logic
@@ -31,6 +33,7 @@ Real remaining items (not yet done):
 - [ ] Add troubleshooting section to documentation
 
 ### Error Handling
+
 - [ ] Create `exceptions.py` with custom exception classes
 - [ ] Replace generic try/except blocks with specific exceptions
 - [ ] Add input validation for font files
@@ -39,6 +42,7 @@ Real remaining items (not yet done):
 - [ ] Add proper logging configuration
 
 ### Testing
+
 - [ ] Increase test coverage to >90%
 - [ ] Add unit tests for error conditions
 - [ ] Create integration tests for full workflows
@@ -47,6 +51,7 @@ Real remaining items (not yet done):
 - [ ] Add performance benchmarks
 
 ### CI/CD Setup
+
 - [ ] Create GitHub Actions workflow for testing
 - [ ] Add matrix testing for Python 3.8-3.12
 - [ ] Set up cross-platform testing (Windows, macOS, Linux)
@@ -57,6 +62,7 @@ Real remaining items (not yet done):
 ## Short-term Tasks (1-2 months)
 
 ### Code Refactoring
+
 - [ ] Split large functions into smaller, focused methods
 - [ ] Extract substitution logic into separate classes
 - [ ] Replace SimpleNamespace with dataclasses
@@ -69,6 +75,7 @@ Real remaining items (not yet done):
 - [ ] Extract `icon_from_app` from `app/dmgbuild_settings.py` to `app/mac_app_utils.py`
 
 ### Build System
+
 - [ ] Simplify PyInstaller specs
 - [ ] Investigate modern packaging alternatives (Briefcase, PyOxidizer)
 - [ ] Create unified build process for CLI and GUI
@@ -76,6 +83,7 @@ Real remaining items (not yet done):
 - [ ] Create automated release scripts
 
 ### GUI Improvements
+
 - [ ] Evaluate modern GUI frameworks as Gooey alternatives
 - [ ] Add drag-and-drop support for font files
 - [ ] Implement batch processing interface
@@ -86,6 +94,7 @@ Real remaining items (not yet done):
 ## Medium-term Tasks (3-6 months)
 
 ### CLI Enhancements
+
 - [ ] Add Rich library for beautiful terminal output
 - [ ] Implement progress bars for operations
 - [ ] Add interactive mode for guided usage
@@ -94,6 +103,7 @@ Real remaining items (not yet done):
 - [ ] Implement verbose logging levels
 
 ### Distribution
+
 - [ ] Create Homebrew formula for macOS
 - [ ] Create Chocolatey package for Windows
 - [ ] Submit to Linux package repositories
@@ -102,6 +112,7 @@ Real remaining items (not yet done):
 - [ ] Create portable versions
 
 ### Performance
+
 - [ ] Profile code for bottlenecks
 - [ ] Optimize font processing algorithms
 - [ ] Add multiprocessing for batch operations
@@ -111,6 +122,7 @@ Real remaining items (not yet done):
 ## Long-term Tasks (6+ months)
 
 ### Advanced Features
+
 - [ ] Add variable font support
 - [ ] Implement color font handling
 - [ ] Create font feature analysis tools
@@ -119,6 +131,7 @@ Real remaining items (not yet done):
 - [ ] Implement feature interaction detection
 
 ### API and Integration
+
 - [ ] Create Python API for programmatic use
 - [ ] Develop RESTful web service
 - [ ] Build WebAssembly version
@@ -127,6 +140,7 @@ Real remaining items (not yet done):
 - [ ] Develop browser extension
 
 ### Community
+
 - [ ] Create project website
 - [ ] Set up discussion forum
 - [ ] Write tutorials and guides
@@ -137,6 +151,7 @@ Real remaining items (not yet done):
 ## Bug Fixes and Maintenance
 
 ### Known Issues
+
 - [ ] Fix potential Unicode handling edge cases
 - [ ] Resolve memory leaks in batch processing
 - [ ] Handle corrupted font files gracefully
@@ -144,6 +159,7 @@ Real remaining items (not yet done):
 - [ ] Improve cross-platform path handling
 
 ### Technical Debt
+
 - [ ] Remove deprecated function usage
 - [ ] Update to latest fontTools APIs
 - [ ] Clean up legacy code
@@ -154,6 +170,7 @@ Real remaining items (not yet done):
 ## Documentation Tasks
 
 ### User Documentation
+
 - [ ] Create user manual
 - [ ] Write FAQ section
 - [ ] Add cookbook with recipes
@@ -162,6 +179,7 @@ Real remaining items (not yet done):
 - [ ] Add GUI screenshots
 
 ### Developer Documentation
+
 - [ ] Document architecture decisions
 - [ ] Create development setup guide
 - [ ] Write testing guidelines
@@ -172,6 +190,7 @@ Real remaining items (not yet done):
 ## Quality Assurance
 
 ### Code Quality
+
 - [ ] Achieve 100% type coverage
 - [ ] Fix all Ruff warnings
 - [ ] Add security scanning
@@ -180,6 +199,7 @@ Real remaining items (not yet done):
 - [ ] Create quality dashboards
 
 ### User Experience
+
 - [ ] Conduct usability testing
 - [ ] Gather user feedback
 - [ ] Implement telemetry (opt-in)
