@@ -202,7 +202,8 @@ The core logic resides in the `RemapByOTL` class within `src/opentype_feature_fr
 **Limitations:**
 
 - **Supported Substitutions:** Primarily handles GSUB Single (Type 1) and Alternate (Type 3) substitutions, including those within Extension (Type 7) lookups. It does not process other GSUB lookup types like Ligature, Multiple, or Chaining Contextual substitutions.
-- **`cmap` Dependency:** The tool works by remapping existing `cmap` entries. If a glyph involved in a substitution (either the original or the replacement) does not have a Unicode value assigned in any `cmap` table, that specific remapping might not have a visible effect through standard character input. A warning is issued in such cases.
+- **`cmap` Dependency:** The source glyph must appear in the character map for a direct remap. The replacement does not need its own Unicode codepoint. For example, a mapping from `a` to `a.alt1` can make U+0061 select the alternate directly.
+- **“Cannot remap … because neither has a Unicode value”** means that neither glyph in that pair appears in a `cmap`. This can happen for intermediate glyphs such as ligatures produced during shaping. There is no character entry for that pair to rewrite. The warning does not prevent other substitutions from taking effect. Check the output character map for the characters you need.
 - **Global Feature Application:** Features are applied based on the chosen script and language for the entire font. The tool does not interpret complex conditional logic within OpenType feature definitions themselves.
 
 ### Coding Rules & Conventions
